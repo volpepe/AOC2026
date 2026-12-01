@@ -26,11 +26,11 @@ class Day1(Solution):
 
     def problem_1(self):
         countr = [int(a) for a in self._sort_counts(self.countr)]
-        return [countr[0] * countr[1] * countr[2]]
+        return countr[0] * countr[1] * countr[2]
     
     def problem_2(self):
         countr = [int(a) for a in self._sort_counts(self.countr, reverse=True)]
-        return [countr[0] * countr[1] * countr[2]]
+        return countr[0] * countr[1] * countr[2]
 
     
 if __name__ == '__main__':
