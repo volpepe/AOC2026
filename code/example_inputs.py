@@ -19,3 +19,5 @@ DAY_01 = """57
 43
 43
 76"""
+
+DAY_02 = """roygbvroygbvroygbv"""
