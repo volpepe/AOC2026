@@ -71,22 +71,45 @@ class Day5(Solution):
         instructions['[null]'] = self._nuffin
         return instructions
 
-    def problem_1(self):
-        res = 0
-        instructions = self._parse_instructions(self.inp)
-        possible_screens = set()
-        # All groups of 3 instructions:
-        instructions_sets = itertools.product(instructions.keys(), repeat=3)
-        for instr_set in instructions_sets:
-            screen = '0'
-            for instr in instr_set:
-                screen = instructions[instr](screen)
-            possible_screens.add(screen)
+    def _solve(self, instructions:dict, limit:int|None=None):
+        possible_screens = set('0')
+        screens_from_last_button = set('0')
+        idx = 0
+        checker = (lambda idx_: True) if limit is None else (lambda idx_: idx_ < limit)
+        while checker(idx):
+            screens_from_this_button = set()
+            added_screens = 0
+
+            # Perform button operation on all screens reached in last button press
+            for screen in screens_from_last_button:
+                for instr in instructions:
+                    res = instructions[instr](screen)
+                    # Only add if can be displayed on screen
+                    if len(res) <= 4:
+                        screens_from_this_button.add(res)
+
+            # Add reached screens to list of possible screens
+            # If no new screen is added, stop
+            for reached_screen in screens_from_this_button:
+                if reached_screen not in possible_screens:
+                    added_screens += 1
+                    possible_screens.add(reached_screen)
+            if added_screens == 0:
+                break
+            screens_from_last_button = screens_from_this_button
+            idx += 1
+
+        # Done!
         return sum([int(x) for x in possible_screens])
+
+    def problem_1(self):
+        instructions = self._parse_instructions(self.inp)
+        return self._solve(instructions, limit=3)
     
     def problem_2(self):
-        res = 0
-        return res
+        instructions = self._parse_instructions(self.inp)
+        return self._solve(instructions, limit=None)
+ 
 
     
 if __name__ == '__main__':
